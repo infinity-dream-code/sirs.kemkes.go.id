@@ -26,9 +26,11 @@ sirs.kemkes.go.id/
 │   │   └── data_sdm.csv
 │   └── ml/
 │       ├── data_ml_features.csv    ← Wide format siap ML
-│       └── data_ml_clean.csv       ← Data bersih siap clustering
+│       ├── data_ml_clean.csv       ← Data bersih siap clustering
+│       └── data_efa_scores.csv     ← Hasil EFA (35 faktor, siap clustering)
 ├── docs/                ← Dokumentasi detail per dataset
 ├── EDA_sirs.kemkes.ipynb
+├── EFA_sirs.kemkes.ipynb
 ├── scripts/
 │   ├── scraper_sirs.py
 │   ├── repair_profil.py
@@ -59,6 +61,7 @@ sirs.kemkes.go.id/
 | `data_layanan.csv` | Daftar layanan medis per RS | [![Lihat Detail](https://img.shields.io/badge/Lihat%20Detail-blue?style=for-the-badge)](docs/layanan.md) |
 | `data_sdm.csv` | Jumlah tenaga kesehatan per RS | [![Lihat Detail](https://img.shields.io/badge/Lihat%20Detail-blue?style=for-the-badge)](docs/sdm.md) |
 | `data_ml_features.csv` & `data_ml_clean.csv` | Dataset siap ML & clustering | [![Lihat Detail](https://img.shields.io/badge/Lihat%20Detail-blue?style=for-the-badge)](docs/ml_features.md) |
+| `data_efa_scores.csv` | Hasil EFA — 35 faktor siap clustering | [![Lihat Detail](https://img.shields.io/badge/Lihat%20Detail-blue?style=for-the-badge)](docs/efa.md) |
 
 ---
 
@@ -70,6 +73,10 @@ import pandas as pd
 # Dataset bersih siap clustering
 df_clean = pd.read_csv("data/ml/data_ml_clean.csv")
 print(df_clean.shape)  # (3292, 792)
+
+# Dataset hasil EFA siap clustering
+df_efa = pd.read_csv("data/ml/data_efa_scores.csv")
+print(df_efa.shape)  # (3292, 42) → 7 identitas + 35 faktor
 
 # Dataset lengkap sebelum cleaning
 df = pd.read_csv("data/ml/data_ml_features.csv")
