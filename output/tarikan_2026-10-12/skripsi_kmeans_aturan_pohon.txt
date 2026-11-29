@@ -1,0 +1,48 @@
+Pohon keputusan pengganti, EFA, k = 3, kedalaman maksimum 3
+|--- layan_telinga_hidung_tenggorok_kepala_leher <= 0.5
+|   |--- sdm_dokter_spesialis_jantung_dan_pembuluh_darah_(sp.jp <= 0.5
+|   |   |--- tt_kelas_iii <= 123.0
+|   |   |   |--- class: 1
+|   |   |--- tt_kelas_iii >  123.0
+|   |   |   |--- class: 2
+|   |--- sdm_dokter_spesialis_jantung_dan_pembuluh_darah_(sp.jp >  0.5
+|   |   |--- sdm_perawat_(non_ners) <= 44.5
+|   |   |   |--- class: 1
+|   |   |--- sdm_perawat_(non_ners) >  44.5
+|   |   |   |--- class: 2
+|--- layan_telinga_hidung_tenggorok_kepala_leher >  0.5
+|   |--- layan_bedah_plastik_rekonstruksi_dan_estetika <= 0.5
+|   |   |--- tt_kelas_i <= 12.5
+|   |   |   |--- class: 1
+|   |   |--- tt_kelas_i >  12.5
+|   |   |   |--- class: 2
+|   |--- layan_bedah_plastik_rekonstruksi_dan_estetika >  0.5
+|   |   |--- layan_jantung_intervensi <= 0.5
+|   |   |   |--- class: 2
+|   |   |--- layan_jantung_intervensi >  0.5
+|   |   |   |--- class: 3
+
+Pohon keputusan pengganti, Autoencoder seed 42, k = 3, kedalaman maksimum 3
+|--- layan_stroke_dan_cerebro_vaskuler <= 0.5
+|   |--- layan_jantung_koroner <= 0.5
+|   |   |--- layan_pulmonologi <= 0.5
+|   |   |   |--- class: 1
+|   |   |--- layan_pulmonologi >  0.5
+|   |   |   |--- class: 1
+|   |--- layan_jantung_koroner >  0.5
+|   |   |--- layan_bedah_mulut <= 0.5
+|   |   |   |--- class: 1
+|   |   |--- layan_bedah_mulut >  0.5
+|   |   |   |--- class: 2
+|--- layan_stroke_dan_cerebro_vaskuler >  0.5
+|   |--- layan_nyeri_kepala <= 0.5
+|   |   |--- layan_jantung_koroner <= 0.5
+|   |   |   |--- class: 1
+|   |   |--- layan_jantung_koroner >  0.5
+|   |   |   |--- class: 2
+|   |--- layan_nyeri_kepala >  0.5
+|   |   |--- layan_neuro_otologi_dan_vertigo <= 0.5
+|   |   |   |--- class: 3
+|   |   |--- layan_neuro_otologi_dan_vertigo >  0.5
+|   |   |   |--- class: 3
+

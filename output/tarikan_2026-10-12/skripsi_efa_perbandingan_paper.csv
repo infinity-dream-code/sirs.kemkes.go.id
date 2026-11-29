@@ -1,0 +1,6 @@
+﻿Domain,Fitur paper,Fitur notebook,KMO paper,KMO notebook,Bartlett p,Faktor paper,Faktor notebook,Status,Catatan
+SDM,122,122,0.906,0.906,"signifikan (p < 0,001)",10,10,sama,"Kaiser murni 32, dibatasi 10"
+Layanan,316,316,0.981,0.981,"signifikan (p < 0,001)",10,10,sama,"Kaiser murni 51, dibatasi 10"
+Kapasitas TT,32,32,0.784,0.807,"signifikan (p < 0,001)",10,10,beda KMO,
+Fasilitas Penunjang,14,14,0.837,0.836,"signifikan (p < 0,001)",3,3,beda KMO,
+Penunjang Operasional,4,4,0.555,0.554,"signifikan (p < 0,001)",2,2,beda KMO,

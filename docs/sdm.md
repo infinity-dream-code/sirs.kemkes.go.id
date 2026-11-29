@@ -2,16 +2,16 @@
 
 [← Kembali ke README](../README.md)
 
-Dataset jumlah tenaga kesehatan per jenis dan grup untuk setiap RS.
+Jumlah tenaga per jenis dan per grup untuk setiap RS, tarikan 12–13 Oktober 2026 (`data/tarikan_2026-10-12/mentah/data_sdm.csv`, tidak dipublikasikan bersama data mentah lainnya).
 
 ---
 
-## Struktur Kolom
+## Struktur kolom
 
-| Kolom | Deskripsi |
-|-------|-----------|
+| Kolom | Isi |
+|---|---|
 | `kode_rs` | Kode RS |
-| `grup_sdm` | Grup/kategori tenaga |
+| `grup_sdm` | Grup atau kategori tenaga |
 | `jenis_sdm` | Jenis tenaga (spesifik) |
 | `jumlah_sdm` | Jumlah tenaga |
 
@@ -20,26 +20,37 @@ Dataset jumlah tenaga kesehatan per jenis dan grup untuk setiap RS.
 ## Statistik
 
 | Keterangan | Nilai |
-|------------|-------|
-| RS dengan data SDM | **3.262 RS** |
-| Total baris | **168.468** |
-| Jenis SDM unik | **391 jenis** |
-| Grup SDM | **43 grup** |
+|---|---|
+| RS dengan data SDM | **3.289** |
+| Jumlah baris | **171.247** |
+| Jenis SDM | **409** (391 menjadi kolom `sdm_`; 18 jenis baru hanya masuk `total_sdm`) |
+| Grup SDM | **43** (kolom `grpsdm_`) |
+| Jumlah seluruh tenaga | **1.215.868** |
+
+Cara kolom dibentuk:
+- Setiap jenis tenaga menjadi kolom `sdm_<nama>` dan setiap grup menjadi kolom `grpsdm_<nama>`, berisi jumlah tenaga. Nama jenis dipotong 50 karakter dan nama grup 40 karakter.
+- 18 jenis tenaga baru tidak ada di skema 802 kolom, misalnya Psikolog Klinis (671 RS, 1.142 tenaga). Jenis ini tidak menjadi kolom sendiri, tetapi tetap dihitung di `total_sdm`. Totalnya 1.226 tenaga (0,10%). Daftarnya ada di `data/tarikan_2026-10-12/olahan/label_tak_dikenal.csv`.
+- `total_sdm` = seluruh tenaga (klinis dan non-klinis) yang tercatat di RS.
+
+Catatan data:
+- **10.175 baris (167.194 tenaga, 13,8%) tidak memiliki grup.** Sebagian besar berupa "Tenaga Umum Lainnya yang belum tercantum" (134.489), Keamanan (17.600), Juru Mudi (8.807), dan Pengarsipan (3.550).
+  - Tenaga ini tetap masuk kolom `sdm_` dan `total_sdm`, tetapi tidak masuk kolom `grpsdm_` mana pun.
+  - Akibatnya, jumlah seluruh kolom `grpsdm_` (1.048.674) lebih kecil daripada jumlah `total_sdm` (1.215.868).
+  - Kolom `grpsdm_` tidak termasuk 470 fitur analisis, sehingga hal ini tidak memengaruhi hasil.
+- **Domain SDM hanya memakai 122 dari 391 kolom `sdm_`**, yaitu kolom yang namanya memuat dokter, perawat, bidan, administrasi, atau manajemen. Sebanyak 269 kolom lainnya memuat 53,6% seluruh tenaga, termasuk ners dan apoteker. Rinciannya ada di [domain dan angka](domain_dan_angka.md).
 
 ---
 
-## Catatan `total_sdm`
+## Grup tenaga klinis dan non-klinis
 
-`total_sdm` = **semua tenaga** (klinis + non-klinis) yang tercatat di RS.
-
-| Kategori | Jumlah Grup |
-|----------|-------------|
-| ✅ Tenaga Klinis (bidang kesehatan) | 39 grup |
-| ❌ Tenaga Non-Klinis (manajemen, IT, dll) | 4 grup |
+| Kategori | Jumlah grup |
+|---|---|
+| Tenaga klinis (bidang kesehatan) | 39 |
+| Tenaga non-klinis (manajemen, TI, dan lain-lain) | 4 |
 
 ---
 
-## ✅ Tenaga Klinis — Dokter & Subspesialis
+## Tenaga klinis: dokter dan subspesialis
 
 | Nama Kolom | Profesi |
 |------------|---------|
@@ -73,7 +84,7 @@ Dataset jumlah tenaga kesehatan per jenis dan grup untuk setiap RS.
 
 ---
 
-## ✅ Tenaga Klinis — Non-Dokter
+## Tenaga klinis: non-dokter
 
 | Nama Kolom | Profesi |
 |------------|---------|
@@ -92,7 +103,7 @@ Dataset jumlah tenaga kesehatan per jenis dan grup untuk setiap RS.
 
 ---
 
-## ❌ Tenaga Non-Klinis
+## Tenaga non-klinis
 
 | Nama Kolom | Profesi |
 |------------|---------|
@@ -103,17 +114,19 @@ Dataset jumlah tenaga kesehatan per jenis dan grup untuk setiap RS.
 
 ---
 
-## Grup SDM (Top 10 berdasarkan total tenaga)
+## 10 grup SDM terbanyak
 
-| Grup | Total Tenaga |
-|------|-------------|
-| Tenaga Keperawatan dan Kebidanan | 471.207 |
-| Tenaga Penunjang - Dukungan Manajemen | 111.762 |
-| Pelayanan Medik Umum | 76.547 |
-| Tenaga Teknik Biomedika | 58.262 |
-| Pelayanan Medik Spesialis Lain | 55.539 |
-| Tenaga Kefarmasian - TTK | 39.011 |
-| Tenaga Keteknisian Medis | 35.306 |
-| Pelayanan Medik Spesialis Dasar | 34.343 |
-| Tenaga Kefarmasian - Apoteker | 21.546 |
-| Asisten Tenaga Kesehatan | 17.600 |
+Diurutkan menurut jumlah tenaga. Baris tanpa grup (167.194 tenaga) tidak dihitung.
+
+| Grup | Jumlah tenaga |
+|---|---|
+| Tenaga keperawatan dan kebidanan | 487.360 |
+| Tenaga Penunjang - Dukungan Manajemen | 111.836 |
+| Pelayanan Medik Umum | 82.218 |
+| Tenaga Teknik Biomedika | 60.845 |
+| Pelayanan Medik Spesialis Lain | 58.584 |
+| Tenaga Kefarmasian - TTK | 40.738 |
+| Tenaga Keteknisian Medis | 37.134 |
+| Pelayanan Medik Spesialis Dasar | 35.837 |
+| Tenaga Kefarmasian - Apoteker | 22.620 |
+| Asisten Tenaga Kesehatan | 16.520 |

@@ -1,35 +1,37 @@
-# Abaikan semua file secara default
+# Repo ini PUBLIK. Semua berkas diabaikan secara bawaan, lalu hanya
+# berkas yang aman dipublikasikan yang dibuka satu per satu (daftar putih).
 *
+!*/
 
-# Kecualikan folder dan file penting
+# Berkas utama
 !.gitignore
 !README.md
 
 # Dokumentasi
-!docs/
 !docs/**
 
-# Scripts Python
-!scripts/
-!scripts/**
+# Skrip penarikan dan pengolahan data (beserta uji)
+!scripts/*.py
 
-# Notebooks
-!notebooks/
-!notebooks/**
-!*.ipynb
+# Notebook final skripsi (data Oktober 2026), dijalankan berurutan 01 -> 02 -> 03
+!Skripsi/*.ipynb
 
-# Data ML (hasil olahan, bukan raw)
-!data/
-!data/ml/
-!data/ml/**
+# Data tarikan 12-13 Oktober 2026: hanya data bersih dan hasil.
+# Data mentah dan olahan/fitur.csv TIDAK dipublikasikan karena memuat
+# nama direktur, alamat, dan nomor telepon rumah sakit.
+!data/tarikan_2026-10-12/olahan/data_bersih.csv
+!data/tarikan_2026-10-12/olahan/label_tak_dikenal.csv
+!data/tarikan_2026-10-12/olahan/rs_dibuang_semua_fitur_nol.csv
+!data/tarikan_2026-10-12/hasil/**
 
-# Abaikan data raw (file besar)
-data/raw/
+# Tabel, gambar, dan model keluaran notebook final
+!output/tarikan_2026-10-12/**
 
-# Abaikan cache dan log
+# Tetap diabaikan walaupun berada di folder yang dibuka
 __pycache__/
 *.pyc
 *.pyo
 .ipynb_checkpoints/
+.pytest_cache/
 logs/
 *.log
